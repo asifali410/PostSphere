@@ -1,0 +1,295 @@
+
+.active {
+    color: red;
+    font-weight: bold;
+}
+
+.app-toast {
+    position: fixed;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 15px;
+    z-index: 9999;
+    min-width: 250px;
+    text-align: center;
+}
+
+.app-toast.success {
+    background-color: #198754;
+}
+
+.app-toast.error {
+    background-color: #dc3545;
+}
+input {
+    background-color: #1e1e1e;
+    color: white;
+    border: 1px solid #444;
+}
+
+input::placeholder {
+    color: #aaa;
+}
+
+input:focus {
+    outline: none;
+    border-color: #0d6efd;
+}
+
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+
+
+/* COMPLETE DARK THEME */
+
+
+html,
+body,
+#root {
+    min-height: 100vh;
+    background-color: #101010 !important;
+    color: #ffffff !important;
+}
+
+body {
+    margin: 0;
+}
+
+
+/* NAVBAR */
+
+
+.navbar {
+    background-color: #101010 !important;
+    border-bottom: 1px solid #292929;
+}
+
+.navbar .navbar-brand {
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+.navbar .nav-link {
+    color: #cccccc !important;
+    transition: color 0.2s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #ffffff !important;
+}
+
+/* Navbar Toggler */
+.navbar .navbar-toggler {
+    border-color: #555555;
+}
+
+.navbar .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* ============================= */
+/* MAIN CONTENT */
+/* ============================= */
+
+.container,
+.container-fluid {
+    color: #ffffff;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5 {
+    color: #ffffff;
+}
+
+/* POST CARD */
+
+
+.card.thread-post-card {
+    background: #181818 !important;
+    color: #ffffff !important;
+    border: 1px solid #333333 !important;
+    border-radius: 14px;
+    box-shadow: none !important;
+    transition: background 0.2s ease;
+}
+
+.card.thread-post-card:hover {
+    background: #202020 !important;
+}
+
+.thread-post-card .card-body {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+.thread-username {
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+.create-post-container {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #1c1c1c;
+    border: 1px solid #333;
+    border-radius: 12px;
+}
+.post-content {
+    text-align: left;
+    width: 100%;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+}
+
+.create-post-textarea {
+    min-height: 220px;
+    resize: vertical;
+    font-size: 16px;
+    padding: 15px;
+}
+
+
+.thread-post-label {
+    color: #999999 !important;
+    background: #292929 !important;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.thread-divider {
+    border-color: #383838 !important;
+    opacity: 1;
+}
+
+/* FOOTER */
+
+
+footer {
+    background-color: #101010 !important;
+    color: #cccccc !important;
+    border-top: 1px solid #292929;
+}
+
+footer h5,
+footer p,
+footer a {
+    color: #cccccc !important;
+}
+
+footer a:hover {
+    color: #ffffff !important;
+}
+
+/* INPUTS - DARK THEME */
+
+
+.form-control,
+.form-select {
+    background-color: #181818 !important;
+    color: #ffffff !important;
+    border: 1px solid #444444 !important;
+}
+
+.form-control::placeholder {
+    color: #999999 !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #202020 !important;
+    color: #ffffff !important;
+    border-color: #777777 !important;
+    box-shadow: none !important;
+}
+
+
+/* GENERAL TEXT */
+
+
+.text-dark {
+    color: #ffffff !important;
+}
+
+hr {
+    border-color: #383838;
+}
+
+
+/* Comments Toggle Button */
+.comments-toggle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: transparent;
+    border: none;
+
+    color: #b0b0b0;
+    padding: 10px 0;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+
+    transition: color 0.2s ease;
+}
+
+.comments-toggle:hover {
+    color: white;
+}
+
+/* Comments Container */
+.comments-container {
+    max-height: 220px;
+    overflow-y: auto;
+
+    background: #202020;
+    border-radius: 10px;
+
+    padding: 8px 14px;
+}
+
+/* Individual Comment */
+.comment-item {
+    padding: 10px 2px;
+    border-bottom: 1px solid #383838;
+    text-align: left;
+}
+
+.comment-item:last-child {
+    border-bottom: none;
+}
+
+.comment-item strong {
+    display: block;
+    color: #f1f1f1;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.comment-item p {
+    color: #c5c5c5;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+
+
+
