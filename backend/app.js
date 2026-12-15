@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express")
 const app = express();
 const path = require("path");
@@ -21,8 +23,8 @@ const flash = require("connect-flash");
 const isLoggedIn = require("./middleware/isLoggedIn.js")
 const isOwner = require("./middleware/isOwner.js");
 const validatePost = require("./middleware/validatePost.js")
-
-
+const cors = require("cors");
+const MongoStore = require("connect-mongo").default;
 
 // Parse form data
 app.use(express.urlencoded({ extended: true }));
@@ -42,32 +44,56 @@ app.use(cookieParser());
 //react send data in json and make it available to req.body
 app.use(express.json());
 
+const allowedOrigins = [
+    "http://localhost:5173",
+    process.env.FRONTEND_URL
+].filter(Boolean);
+
+app.use(cors({
+    origin: allowedOrigins,
+    credentials: true
+}));
+
+// Render proxy configuration
+app.set("trust proxy", 1);
+
 
 
 
 // MongoDB Connection
 mongoose
-  .connect("mongodb://127.0.0.1:27017/postManagement")
+  .connect(process.env.MONGO_URL)
   .then(() => {
     console.log("Database Connected!");
   })
   .catch((err) => {
-    console.log(err);
+    console.log("Database Connection Error:", err);
   });
 
 //adding session and cookie
-  app.use(session({
-    secret:"mysupersecretcode",
-    resave:false,
-    saveUninitialized:false,
+  
 
-    cookie : {
+
+// Session configuration
+app.use(session({
+    store: MongoStore.create({
+        mongoUrl: process.env.MONGO_URL,
+        collectionName: "sessions"
+    }),
+
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+
+    cookie: {
         maxAge: 7 * 24 * 60 * 60 * 1000,
-        httpOnly:true,
-        
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
     }
+}));
 
-  }))
+
 
   app.use(flash());
 
@@ -92,12 +118,10 @@ app.use((req, res, next) => {
     next();
 });
 
-const cors = require("cors");
 
-app.use(cors({
-    origin: "http://localhost:5173",
-    credentials: true
-}));
+
+
+
 
 //   // Create session
 // app.get("/create-session", (req, res) => {
