@@ -3,7 +3,7 @@ require("dotenv").config();
 const express = require("express")
 const app = express();
 const path = require("path");
-const port = 3000;
+const port = process.env.PORT || 3000;
 
 const mongoose = require("mongoose")
 const Post = require("./models/post.js")
@@ -619,5 +619,5 @@ app.use((err, req, res, next) => {
 
 
 app.listen( port ,()=>{
-    console.log("app is listening on port 3000")
+    console.log(`app is listing on port ${port}`)
 })
