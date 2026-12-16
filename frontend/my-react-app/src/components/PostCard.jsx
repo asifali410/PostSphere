@@ -17,7 +17,7 @@ const PostCard = ({ post, onDelete, user, onLike, onCommentAdded, onCommentError
 
         try {
             const response = await fetch(
-                `http://localhost:3000/api/posts/${post._id}/comments`,
+                `http://postsphere-h2tl.onrender.com/api/posts/${post._id}/comments`,
                 {
                     method: "POST",
                     headers: {

@@ -42,7 +42,7 @@ const App = () => {
         const checkUser = async () => {
             try {
                 const response = await fetch(
-                    "http://localhost:3000/api/current-user",
+                    "https://postsphere-h2tl.onrender.com/api/current-user",
                     {
                         credentials: "include"
                     }
@@ -77,7 +77,7 @@ const App = () => {
     const handleLogout = async () => {
         try {
             const response = await fetch(
-                "http://localhost:3000/api/logout",
+                "http://postsphere-h2tl.onrender.com/api/logout",
                 {
                     method: "POST",
                     credentials: "include"
