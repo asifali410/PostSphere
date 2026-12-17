@@ -11,7 +11,7 @@ const CreatePost = ({ onPostCreated, onPostError, user }) => {
 
         try {
             const response = await fetch(
-                "http://postsphere-h2tl.onrender.com/api/posts",
+                "https://postsphere-h2tl.onrender.com/api/posts",
                 {
                     method: "POST",
                     headers: {

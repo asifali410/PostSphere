@@ -77,7 +77,7 @@ const App = () => {
     const handleLogout = async () => {
         try {
             const response = await fetch(
-                "http://postsphere-h2tl.onrender.com/api/logout",
+                "https://postsphere-h2tl.onrender.com/api/logout",
                 {
                     method: "POST",
                     credentials: "include"

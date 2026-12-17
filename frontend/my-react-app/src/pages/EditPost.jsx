@@ -13,7 +13,7 @@ const EditPost = ({ onPostUpdated , onUpdateError}) => {
         const fetchPost = async () => {
             try {
                 const response = await fetch(
-                    `http://postsphere-h2tl.onrender.com/api/posts/${id}`,
+                    `https://postsphere-h2tl.onrender.com/api/posts/${id}`,
                     {
                         credentials: "include"
                     }
@@ -40,7 +40,7 @@ const EditPost = ({ onPostUpdated , onUpdateError}) => {
 
         try {
             const response = await fetch(
-                `http://postsphere-h2tl.onrender.com/api/posts/${id}`,
+                `https://postsphere-h2tl.onrender.com/api/posts/${id}`,
                 {
                     method: "PATCH",
                     headers: {

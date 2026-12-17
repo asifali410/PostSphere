@@ -16,7 +16,7 @@ const Login = ({ onLogin, onLoginError }) => {
 
         try {
             const response = await fetch(
-                "http://postsphere-h2tl.onrender.com/api/login",
+                "https://postsphere-h2tl.onrender.com/api/login",
                 {
                     method: "POST",
                     headers: {

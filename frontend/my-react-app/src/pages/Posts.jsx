@@ -13,7 +13,7 @@ const Posts = ({ onPostDeleted, onDeleteError, user, onCommentAdded,onCommentErr
         const fetchPosts = async () => {
             try {
                 const response = await fetch(
-                    "http://postsphere-h2tl.onrender.com/api/posts"
+                    "https://postsphere-h2tl.onrender.com/api/posts"
                 );
 
                 if (!response.ok) {
@@ -37,7 +37,7 @@ const Posts = ({ onPostDeleted, onDeleteError, user, onCommentAdded,onCommentErr
     const handleDelete = async (id) => {
         try {
             const response = await fetch(
-                `http://postsphere-h2tl.onrender.com/api/posts/${id}`,
+                `https://postsphere-h2tl.onrender.com/api/posts/${id}`,
                 {
                     method: "DELETE",
                     credentials: "include"
@@ -88,7 +88,7 @@ const Posts = ({ onPostDeleted, onDeleteError, user, onCommentAdded,onCommentErr
     const handleLike = async (id) => {
 
     const response = await fetch(
-        `http://postsphere-h2tl.onrender.com/api/posts/${id}/like`,
+        `https://postsphere-h2tl.onrender.com/api/posts/${id}/like`,
         {
             method: "POST",
             credentials: "include"
